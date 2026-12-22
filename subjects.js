@@ -2,7 +2,7 @@
    "legacy" = vorläufig aus studyData.js, "todo" = noch leer.
    Neues Fach: Eintrag ergänzen + content/<id>.js anlegen. IDs nie ändern (Lesefortschritt). */
 window.SUBJECTS = {
-  version: "2026-12-22.14",
+  version: "2026-12-22.15",
   groups: [
     { id: "sem3", label: "3. Semester" },
     { id: "nach", label: "Nachholfächer" }
@@ -15,7 +15,7 @@ window.SUBJECTS = {
     { id: "gisdb",     group: "sem3", title: "Geoinformationssysteme und Datenbanken", meta: "Modul 6018012 · Prof. Wenzel / Prof. Wilkening · 90 min Klausur", file: "content/gisdb.js", status: "full" },
     { id: "ai",        group: "sem3", title: "Angewandte Informatik",              meta: "Modul 6018017", status: "todo" },
     { id: "ma1",       group: "nach", title: "Mathematik I",                       meta: "Trigonometrie + Analysis · 18 Kapitel nach Altklausur", file: "content/ma1.js", status: "full" },
-    { id: "ma2",       group: "nach", title: "Mathematik II",                      meta: "Fehlerlehre/Statistik + Integralrechnung", status: "todo" },
+    { id: "ma2",       group: "nach", title: "Mathematik II",                      meta: "Fehlerlehre/Statistik + Integralrechnung · 21 Kapitel", file: "content/ma2.js", status: "full" },
     { id: "oop",       group: "nach", title: "Objektorientierte Programmierung",   meta: "Python · 21 Kapitel nach Altklausuren", file: "content/oop.js", status: "full" },
     { id: "lm1",       group: "nach", title: "Landmanagement I",                   meta: "SBP · Liegenschaftskataster · Ländliche Neuordnung", file: "content/lm1.js", status: "full" }
   ]
