@@ -2,7 +2,7 @@
    "legacy" = vorläufig aus studyData.js, "todo" = noch leer.
    Neues Fach: Eintrag ergänzen + content/<id>.js anlegen. IDs nie ändern (Lesefortschritt). */
 window.SUBJECTS = {
-  version: "2026-11-26.11",
+  version: "2026-12-22.12",
   groups: [
     { id: "sem3", label: "3. Semester" },
     { id: "nach", label: "Nachholfächer" }
@@ -17,6 +17,6 @@ window.SUBJECTS = {
     { id: "ma1",       group: "nach", title: "Mathematik I",                       meta: "Trigonometrie + Analysis · 12 Kapitel nach Altklausur", status: "legacy" },
     { id: "ma2",       group: "nach", title: "Mathematik II",                      meta: "Fehlerlehre/Statistik + Integralrechnung", status: "todo" },
     { id: "oop",       group: "nach", title: "Objektorientierte Programmierung",   meta: "Python · 9 Kapitel nach Altklausuren", status: "legacy" },
-    { id: "lm1",       group: "nach", title: "Landmanagement I",                   meta: "SBP · Liegenschaftskataster · Ländliche Neuordnung", status: "legacy" }
+    { id: "lm1",       group: "nach", title: "Landmanagement I",                   meta: "SBP · Liegenschaftskataster · Ländliche Neuordnung", file: "content/lm1.js", status: "full" }
   ]
 };
