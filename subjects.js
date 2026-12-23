@@ -2,7 +2,7 @@
    "legacy" = vorläufig aus studyData.js, "todo" = noch leer.
    Neues Fach: Eintrag ergänzen + content/<id>.js anlegen. IDs nie ändern (Lesefortschritt). */
 window.SUBJECTS = {
-  version: "2026-12-23.18",
+  version: "2026-12-23.19",
   groups: [
     { id: "sem3", label: "3. Semester" },
     { id: "nach", label: "Nachholfächer" }
@@ -16,9 +16,8 @@ window.SUBJECTS = {
     { id: "ai",        group: "sem3", title: "Angewandte Informatik",              meta: "OOP mit Python/PyQt5 + Webprogrammierung · 24 Kapitel", file: "content/ai.js", status: "full" },
     { id: "ma1",       group: "nach", title: "Mathematik I",                       meta: "Trigonometrie + Analysis · 18 Kapitel nach Altklausur", file: "content/ma1.js", status: "full",
       pdfs: [
-        { t: "Trigonometrie: letzte Klausur", f: "pdf/mathe1-trigonometrie-letzte-klausur.pdf" },
-        { t: "Trigonometrie: Klausur 2019", f: "pdf/mathe1-trigonometrie-2019.pdf" },
-        { t: "Analysis: letzte Klausur", f: "pdf/mathe1-analysis-letzte-klausur.pdf" }
+        { t: "Letzte Klausur komplett (Trigonometrie + Analysis)", f: "pdf/mathe1-letzte-klausur.pdf" },
+        { t: "Trigonometrie: Klausur 2019", f: "pdf/mathe1-trigonometrie-2019.pdf" }
       ] },
     { id: "ma2",       group: "nach", title: "Mathematik II",                      meta: "Fehlerlehre + Analysis/Lineare Algebra · 22 Kapitel, letzte Klausur gelöst", file: "content/ma2.js", status: "full",
       pdfs: [
