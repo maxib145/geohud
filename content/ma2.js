@@ -1,5 +1,5 @@
 /* Mathematik II – Interaktives Lernskript + Klausur-Cheatsheet
-   Teil 1 Fehlerlehre und Statistik (Kapitel 1 bis 11), Teil 2 Integralrechnung (12 bis 16), Ergänzung Reihen und Lineare Algebra (17 bis 21).
+   Teil 1 Fehlerlehre und Statistik (Kapitel 1 bis 11), Teil 2 Integralrechnung (12 bis 16), Reihen (17, 18), Lineare Algebra (19 bis 21), letzte Klausur mit Lösung (22).
    Die IDs ma2-… dürfen sich nicht ändern (Lesefortschritt).
    Quellen: Skripte, Übungen, Aufgabenblätter, Klausuren 2022 bis 2024 (Teil Fehlerlehre). Alle Zahlen sind nachgerechnet. */
 window.CONTENT = window.CONTENT || {};
@@ -7,12 +7,13 @@ window.CONTENT = window.CONTENT || {};
 const R = String.raw;
 CONTENT.ma2 = {
   title: "Mathematik II",
-  lead: "Fehlerlehre und Statistik (Kapitel 1 bis 11) mit allen Aufgabentypen aus den Klausuren 2022 bis 2024, danach Integralrechnung (12 bis 16). Reihen und Lineare Algebra (17 bis 21) sind eine kompakte Ergänzung.",
+  lead: "Fehlerlehre und Statistik (Kapitel 1 bis 11) mit allen Aufgabentypen aus den Klausuren 2022 bis 2024, danach Integralrechnung (12 bis 16), Reihen (17, 18) und Lineare Algebra (19 bis 21). Kapitel 22 löst die letzte Klausur komplett, beide Teile.",
   sources: [
     "Skript Fehlerlehre und Statistik (V 4.13), Übungen 01 bis 11, Leistungschecks 01 bis 05",
     "Skript Integration, Aufgabenblätter Integralrechnung 1 bis 3 mit Lösungen",
     "Aufgabenblätter Lineare Algebra 1 bis 6 und Reihen 4 bis 6",
-    "Klausuren 2022, 2023 und 2024 (Teil Fehlerlehre und Statistik)"
+    "Klausuren 2022, 2023 und 2024 (Teil Fehlerlehre und Statistik)",
+    "Letzte Klausur, Aufgabenstellungen beider Teile (handschriftliche Abschrift)"
   ],
   chapters: []
 };
@@ -511,7 +512,7 @@ C.push({
       ["Aufgabe 2", "12 P. Fehlerellipse", "11 P. Doppelnivellement", "12 P. Mittelwert, Anzahl Sätze"],
       ["Aufgabe 3", "24 P. VFG Winkel aus drei Seiten", "25 P. VFG Polygonzug", "24 P. VFG Strecke über einen See"]
     ]}},
-    { p: "Der Teil bringt 50 Punkte und zählt 50 % der Modulprüfung. Erlaubt waren das <b>Skript Fehlerlehre und Statistik</b> und der Taschenrechner. Markiere im Skript vorher die Formeln für VFG, Doppelmessung und Fehlerellipse." },
+    { p: "Der Teil bringt 50 Punkte und zählt 50 % der Modulprüfung. Erlaubt waren das <b>Skript Fehlerlehre und Statistik</b> und der Taschenrechner, zuletzt zusätzlich Übungen mit Lösungen und eine selbst geschriebene Zusammenfassung. Die letzte Klausur steht komplett gelöst in Kapitel 22. Markiere im Skript vorher die Formeln für VFG, Doppelmessung und Fehlerellipse." },
     { h3: "Aufgabe 3 (2024): Strecke über einen See" },
     { figure: "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"Rechtwinkliges Hilfsdreieck mit den Katheten s1 und s2, dem rechten Winkel Gamma und der gesuchten Strecke s, die durch einen See führt\" style=\"width:100%;max-width:360px;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" font-family=\"inherit\" font-size=\"15\"><path d=\"M60 25V215H212z\"/><path d=\"M60 190a25 25 0 0 1 25 25\"/><ellipse cx=\"146\" cy=\"122\" rx=\"48\" ry=\"32\" stroke-dasharray=\"4 4\"/><g fill=\"currentColor\"><circle cx=\"60\" cy=\"25\" r=\"3\"/><circle cx=\"60\" cy=\"215\" r=\"3\"/><circle cx=\"212\" cy=\"215\" r=\"3\"/></g><text x=\"48\" y=\"125\" text-anchor=\"end\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">s₁</text><text x=\"136\" y=\"236\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">s₂</text><text x=\"116\" y=\"72\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">s</text><text x=\"72\" y=\"208\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">γ</text><text x=\"164\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">See</text></svg>", caption: "Rechtwinkliges Hilfsdreieck: gemessen werden die beiden Katheten, der rechte Winkel wird mit dem Winkelprisma abgesteckt." },
     { steps: { title: "VFG mit rechtem Winkel", task: R`$s_1 = 65{,}56\,\text{m}\pm0{,}05\,\text{m}$, $s_2 = 52{,}17\,\text{m}\pm0{,}04\,\text{m}$, $\gamma = 100\,\text{gon}\pm0{,}05\,\text{gon}$. Gesucht: $\sigma_s$.`, steps: [
@@ -917,11 +918,11 @@ C.push({
 });
 
 C.push({
-  id: "ma2-r1-reihen", title: "Ergänzung: Reihen und Konvergenz",
-  intro: "Eine Reihe ist eine unendliche Summe. Die Frage lautet immer: Kommt eine Zahl heraus oder nicht? Das Kapitel ist als kompakte Ergänzung gedacht.",
+  id: "ma2-r1-reihen", title: "Reihen und Konvergenz",
+  intro: "Eine Reihe ist eine unendliche Summe. Die Frage lautet immer: Kommt eine Zahl heraus oder nicht?",
   sources: ["4. Aufgabenblatt zu Reihen"],
   blocks: [
-    { callout: "info", title: "Prüfungsrelevanz klären", body: "Ob dieses Thema für deinen Studiengang geprüft wird, geht aus den Unterlagen nicht hervor. Die Blätter liegen im gemeinsamen Kursordner, eines ist mit „Geovisualisierung“ überschrieben. <b>Frag vor der Klausur nach</b>, bevor du hier viel Zeit investierst." },
+    { callout: "info", title: "Kam in der letzten Klausur dran", body: "Vier Reihen auf Konvergenz prüfen, 12 von 60 Punkten. Die Lösung steht im Kapitel „Letzte Klausur komplett“." },
     { h3: "Zwei Reihen, die man kennen muss" },
     { math: R`\sum_{n=0}^\infty q^n = \frac1{1-q}\ \text{ für }|q|\lt1 \qquad\qquad \sum_{n=1}^\infty\frac1{n^\alpha}\ \text{ konvergiert genau für }\alpha>1` },
     { p: R`Die <b>harmonische Reihe</b> $\sum\frac1n$ divergiert, obwohl ihre Glieder gegen 0 gehen.` },
@@ -949,6 +950,7 @@ C.push({
       { t: "Grenzwert", b: R`$q = \frac12\lt1$, also absolut konvergent` }
     ]}},
     { callout: "trap", title: "Glieder gegen 0 reichen nicht", body: "„Die Glieder gehen gegen 0, also konvergiert die Reihe“ ist falsch. Gegenbeispiel ist die harmonische Reihe." },
+    { callout: "merke", title: "Brüche aus Polynomen", body: R`Grad des Nenners minus Grad des Zählers: Bei 0 gehen die Glieder nicht gegen 0. Bei 1 divergent durch Vergleich mit $\frac1n$ (Minorante). Ab 2 konvergent durch Vergleich mit $\frac1{n^2}$ (Majorante).` },
     { quiz: [
       { type: "gap", q: R`$\sum_{n=0}^\infty3\left(\frac25\right)^n$ = ?`, answer: 5, explain: R`$\frac3{1-2/5} = 5$` },
       { type: "mc", q: R`$\sum\frac{n+1}{2n}$: Was gilt?`, options: ["divergent, die Glieder gehen gegen ½", "konvergent gegen ½", "konvergent nach Leibniz", "konvergent nach dem Quotientenkriterium"], answer: 0, explain: "Das notwendige Kriterium ist verletzt." },
@@ -959,11 +961,11 @@ C.push({
 });
 
 C.push({
-  id: "ma2-r2-potenzreihen", title: "Ergänzung: Potenzreihen",
+  id: "ma2-r2-potenzreihen", title: "Potenzreihen",
   intro: "Potenzreihen sind Polynome mit unendlich vielen Gliedern. Gefragt sind der <b>Konvergenzradius</b> und die Entwicklung einer gebrochenen Funktion mithilfe der geometrischen Reihe.",
   sources: ["5. und 6. Aufgabenblatt zu Reihen"],
   blocks: [
-    { callout: "info", title: "Prüfungsrelevanz klären", body: "Ob dieses Thema für deinen Studiengang geprüft wird, geht aus den Unterlagen nicht hervor. Die Blätter liegen im gemeinsamen Kursordner, eines ist mit „Geovisualisierung“ überschrieben. <b>Frag vor der Klausur nach</b>, bevor du hier viel Zeit investierst." },
+    { callout: "info", title: "Nicht in der letzten Klausur", body: "Potenzreihen kamen zuletzt nicht vor, stehen aber auf den Aufgabenblättern. Lern zuerst die Konvergenz von Reihen." },
     { h3: "Konvergenzradius" },
     { math: R`P(x) = \sum_{n=0}^\infty a_n(x-x_0)^n \qquad r = \lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right| = \frac1{\lim\sqrt[n]{|a_n|}}` },
     { p: R`Für $|x-x_0|\lt r$ konvergiert die Reihe absolut, für $|x-x_0|>r$ divergiert sie. Die <b>Randpunkte</b> muss man einzeln prüfen.` },
@@ -1005,11 +1007,11 @@ C.push({
 });
 
 C.push({
-  id: "ma2-l1-geraden-ebenen", title: "Ergänzung: Geraden und Ebenen",
+  id: "ma2-l1-geraden-ebenen", title: "Geraden und Ebenen",
   intro: "Analytische Geometrie mit einem roten Faden: Die <b>Hesse-Normalform</b> liefert Abstand, Lotfußpunkt und Spiegelpunkt mit einer einzigen Rechnung.",
   sources: ["1. und 2. Aufgabenblatt zur Linearen Algebra"],
   blocks: [
-    { callout: "info", title: "Prüfungsrelevanz klären", body: "Ob dieses Thema für deinen Studiengang geprüft wird, geht aus den Unterlagen nicht hervor. Die Blätter liegen im gemeinsamen Kursordner, eines ist mit „Geovisualisierung“ überschrieben. <b>Frag vor der Klausur nach</b>, bevor du hier viel Zeit investierst." },
+    { callout: "info", title: "Kam in der letzten Klausur dran", body: "Ebene durch drei Punkte (12 P.) und Schnittgerade zweier Ebenen (7 P.). Die Lösung steht im Kapitel „Letzte Klausur komplett“." },
     { h3: "Skalar- und Kreuzprodukt" },
     { math: R`\vec a\cdot\vec b = a_1b_1+a_2b_2+a_3b_3 = |\vec a||\vec b|\cos\varphi \qquad \vec a\times\vec b = \begin{pmatrix}a_2b_3-a_3b_2\\a_3b_1-a_1b_3\\a_1b_2-a_2b_1\end{pmatrix}` },
     { p: "Skalarprodukt 0 heißt senkrecht. Das Kreuzprodukt steht senkrecht auf beiden Vektoren, sein Betrag ist der Flächeninhalt des Parallelogramms." },
@@ -1040,6 +1042,8 @@ C.push({
       { t: "Schnittwinkel", b: R`$\sin\varphi = \frac{|\vec n\cdot\vec r|}{|\vec n||\vec r|} = \frac{12}{\sqrt{341}\sqrt{21}}$, $\ \varphi = 8{,}15^\circ$` }
     ]}},
     { callout: "trap", title: "Sinus oder Kosinus?", body: "Winkel zwischen Gerade und Ebene: <b>Sinus</b>, weil der Normalenvektor senkrecht auf der Ebene steht. Zwischen zwei Geraden oder zwei Ebenen: Kosinus." },
+    { h3: "Schnittgerade zweier Ebenen" },
+    { list: [R`Eine Variable frei wählen, zum Beispiel $z = t$, und das 2×2-System nach x und y lösen. Das Ergebnis direkt als $\vec x = \vec p+t\,\vec r$ schreiben.`, R`Schneller: Richtung $\vec r = \vec n_1\times\vec n_2$, dazu ein Punkt mit $z = 0$.`, R`Ist $\vec n_1\times\vec n_2 = \vec0$, sind die Ebenen parallel oder gleich.`] },
     { quiz: [
       { type: "gap", q: "Abstand des Punktes $(5;5)$ von der Geraden $3x+4y = 10$?", answer: 5, explain: R`$\frac{15+20-10}5 = 5$` },
       { type: "mc", q: "Normalenvektor der Ebene $2x-y+3z = 7$?", options: ["(2; −1; 3)", "(2; 1; 3)", "(7; 7; 7)", "(−1; 2; 0)"], answer: 0, explain: "Die Koeffizienten direkt ablesen." },
@@ -1050,11 +1054,11 @@ C.push({
 });
 
 C.push({
-  id: "ma2-l2-lgs", title: "Ergänzung: Lineare Unabhängigkeit, Gauß und Determinanten",
+  id: "ma2-l2-lgs", title: "Lineare Unabhängigkeit, Gauß und Determinanten",
   intro: "Drei Fragen, eine Rechnung: Sind Vektoren unabhängig, ist eine Matrix invertierbar, ist ein Gleichungssystem eindeutig lösbar? Bei quadratischen Matrizen beantwortet das alles die <b>Determinante</b>.",
   sources: ["3. bis 5. Aufgabenblatt zur Linearen Algebra"],
   blocks: [
-    { callout: "info", title: "Prüfungsrelevanz klären", body: "Ob dieses Thema für deinen Studiengang geprüft wird, geht aus den Unterlagen nicht hervor. Die Blätter liegen im gemeinsamen Kursordner, eines ist mit „Geovisualisierung“ überschrieben. <b>Frag vor der Klausur nach</b>, bevor du hier viel Zeit investierst." },
+    { callout: "info", title: "Kam in der letzten Klausur dran", body: "Lineare Hülle und Abhängigkeit (10 P.), Determinante 3×3 (4 P.). Dazu im Teil Fehlerlehre die Frage, wann eine Matrix invertierbar ist." },
     { h3: "Gleichwertige Aussagen für eine n×n-Matrix" },
     { list: [R`$\det A\ne0$`, "$A$ ist invertierbar", R`Die Spalten sind linear unabhängig und bilden eine Basis des $\mathbb R^n$`, R`$A\,x = b$ hat für jedes $b$ genau eine Lösung`, R`$A\,x = 0$ hat nur die Lösung $x = 0$`] },
     { callout: "def", title: "Linear unabhängig", body: R`$\lambda_1\vec v_1+\dots+\lambda_k\vec v_k = \vec0$ geht nur mit lauter Nullen. Sonst lässt sich ein Vektor aus den anderen bauen. Eine <b>Basis</b> ist linear unabhängig und spannt den ganzen Raum auf.` },
@@ -1083,6 +1087,8 @@ C.push({
       { t: "Determinante der Spaltenmatrix", b: R`$\det\begin{bmatrix}1&2&4\\0&1&1\\2&1&5\end{bmatrix} = 5+4+0-8-1-0 = 0$` },
       { t: "Folgerung", b: R`Linear abhängig, keine Basis. Tatsächlich ist $\vec w = 2\vec u+\vec v$.` }
     ]}},
+    { h3: "Lineare Hülle" },
+    { p: R`Die <b>lineare Hülle</b> $[\vec u,\vec v,\vec w]$ enthält alle Kombinationen $\alpha\vec u+\beta\vec v+\gamma\vec w$. $\vec b$ gehört dazu, wenn dieses System lösbar ist. Bei $\det\ne0$ ist die Hülle der ganze Raum. Bei $\det = 0$ mit Gauß prüfen: $0 = 0$ heißt ja, $0 = d$ heißt nein.` },
     { quiz: [
       { type: "gap", q: R`$\det\begin{bmatrix}1&2&0\\0&3&1\\2&0&1\end{bmatrix}$ = ?`, answer: 7, explain: R`$1\cdot3\cdot1+2\cdot1\cdot2+0-0-0-0 = 7$` },
       { type: "gap", q: R`$\det A = 4$, $\det B = -3$. $\det(A\,B)$ = ?`, answer: -12, explain: "Determinanten multiplizieren sich." },
@@ -1093,11 +1099,11 @@ C.push({
 });
 
 C.push({
-  id: "ma2-l3-abbildungen", title: "Ergänzung: Lineare Abbildungen und Eigenwerte",
+  id: "ma2-l3-abbildungen", title: "Lineare Abbildungen und Eigenwerte",
   intro: "Jede Matrix beschreibt eine Abbildung. <b>Eigenvektoren</b> sind die Richtungen, die dabei erhalten bleiben. Das kennst du schon: Die Halbachsen der Fehlerellipse sind genau die Eigenrichtungen der Kovarianzmatrix.",
   sources: ["6. Aufgabenblatt zur Linearen Algebra"],
   blocks: [
-    { callout: "info", title: "Prüfungsrelevanz klären", body: "Ob dieses Thema für deinen Studiengang geprüft wird, geht aus den Unterlagen nicht hervor. Die Blätter liegen im gemeinsamen Kursordner, eines ist mit „Geovisualisierung“ überschrieben. <b>Frag vor der Klausur nach</b>, bevor du hier viel Zeit investierst." },
+    { callout: "info", title: "Nicht in der letzten Klausur", body: "Abbildungen und Eigenwerte kamen zuletzt nicht vor, stehen aber auf den Aufgabenblättern. Lern zuerst Ebenen, Gauß und Determinanten." },
     { h3: "Lineare Abbildung" },
     { p: R`$\varphi$ ist linear, wenn $\varphi(u+v) = \varphi(u)+\varphi(v)$ und $\varphi(\lambda u) = \lambda\varphi(u)$ gilt. In den <b>Spalten</b> der Abbildungsmatrix stehen die Bilder der Einheitsvektoren.` },
     { list: [R`<b>Kern</b>: alle Vektoren, die auf $\vec0$ abgebildet werden`, "<b>Bild</b>: alle Vektoren, die als Ergebnis vorkommen, aufgespannt von den Spalten", R`Dimensionsformel: $\dim\text{Kern}+\dim\text{Bild} = $ Dimension des Ausgangsraums`] },
@@ -1133,8 +1139,180 @@ C.push({
   ]
 });
 
+C.push({
+  id: "ma2-k1-klausur-komplett", title: "Letzte Klausur komplett mit Musterlösung",
+  intro: "Beide Prüfungsteile mit vollständigem Rechenweg: zuerst Fehlerlehre und Statistik, dann Analysis und Lineare Algebra. Es gibt keine offizielle Lösung, alle Ergebnisse sind nachgerechnet. <b>Rechne erst selbst</b>, dann decke auf.",
+  sources: ["Aufgabenstellungen der letzten Klausur Mathematik II (handschriftliche Abschrift, beide Teile)"],
+  blocks: [
+    { h3: "Aufbau und Punkte" },
+    { table: { head: ["Aufgabe", "Thema", "Punkte", "Kapitel"], rows: [
+      ["Fehlerlehre 1", "Ankreuzen, Matrix invertieren", "16", "1, 3, 4"],
+      ["Fehlerlehre 2", "Gewichtetes Mittel, Nivellement", "10", "3"],
+      ["Fehlerlehre 3", "VFG, trigonometrische Höhe", "24", "6"],
+      ["Analysis/LinAlg 1", "Ebene durch drei Punkte", "12", "19"],
+      ["Analysis/LinAlg 2", "Schnittgerade zweier Ebenen", "7", "19"],
+      ["Analysis/LinAlg 3", "Lineare Hülle, Abhängigkeit", "10", "20"],
+      ["Analysis/LinAlg 4", "Determinante 3×3", "4", "20"],
+      ["Analysis/LinAlg 5", "Drei Integrale", "15", "12 bis 14"],
+      ["Analysis/LinAlg 6", "Konvergenz von vier Reihen", "12", "17"]
+    ]}},
+    { callout: "merke", title: "Wo die Punkte liegen", body: "Im zweiten Teil gibt es 60 Punkte, höchstens 50 werden gewertet. <b>Lineare Algebra bringt 33 davon</b>, Integrale 15 und Reihen 12. Du darfst also 10 Punkte liegen lassen. Fang mit den Aufgaben an, die du sicher kannst." },
+    { table: { head: ["Teil", "Erlaubte Hilfsmittel"], rows: [
+      ["Fehlerlehre", "Skript, Übungen mit Lösungen, Taschenrechner, selbst geschriebene Zusammenfassung"],
+      ["Analysis/LinAlg", "Skript, Formelsammlung, Taschenrechner, Übungen mit Lösungen"]
+    ]}},
+    { h3: "Fehlerlehre, Aufgabe 1: Fragen (16 P.)" },
+    { p: "Teil a: Aussagen auf Richtigkeit prüfen." },
+    { table: { head: ["Aussage", "Lösung", "Begründung"], rows: [
+      ["Ohne systematische Fehler sind Erwartungswert und wahrer Wert gleich.", "<b>richtig</b>", "Der Unterschied zwischen beiden ist genau der systematische Anteil (Bias)."],
+      ["Präzision und Genauigkeit bedeuten dasselbe.", "<b>falsch</b>", "Präzision ist nur die Streuung. Genauigkeit enthält auch die systematische Abweichung."],
+      ["Das Gewicht ist umgekehrt proportional zur Standardabweichung.", "<b>falsch</b>", R`Zur <b>Varianz</b>: $p = \frac{\sigma_0^2}{\sigma^2}$`],
+      [R`Bei Matrizen gilt immer $A\,B = B\,A$.`, "<b>falsch</b>", "Die Reihenfolge zählt. Oft passt die Dimension umgekehrt nicht einmal."],
+      ["Ein Zahlendreher ist ein systematischer Fehler.", "<b>falsch</b>", "Er ist ein grober Fehler."],
+      ["Die Varianz-Kovarianz-Matrix ist immer symmetrisch.", "<b>richtig</b>", R`$\sigma_{xy} = \sigma_{yx}$`]
+    ]}},
+    { steps: { title: "Teil b: Wann ist B invertierbar?", task: R`$B = \begin{bmatrix}4&2&b_{13}\\5&3&1\\6&4&8\end{bmatrix}$. Voraussetzung nennen und den Wert $b_{13}$ finden, für den es keine Inverse gibt.`, steps: [
+      { t: "Voraussetzung (b1)", b: R`B ist quadratisch und $\det B\ne0$ (die Matrix ist regulär).` },
+      { t: "Determinante nach der ersten Zeile entwickeln", b: R`$\det B = 4\,(3\cdot8-1\cdot4)-2\,(5\cdot8-1\cdot6)+b_{13}\,(5\cdot4-3\cdot6)$` },
+      { t: "Zusammenfassen", b: R`$\det B = 80-68+2\,b_{13} = 12+2\,b_{13}$` },
+      { t: "Null setzen", b: R`$12+2\,b_{13} = 0$, also $b_{13} = -6$` },
+      { t: "Antwort (b2)", b: "Für $b_{13} = -6$ ist die Matrix singulär und nicht invertierbar." },
+      { t: "Probe", b: R`Zeile 1 + Zeile 3 $= (10;\ 6;\ 2) = 2\cdot$ Zeile 2. Die Zeilen sind abhängig ✓` }
+    ]}},
+    { h3: "Fehlerlehre, Aufgabe 2: Fünf Nivellements (10 P.)" },
+    { p: R`Fünf Gruppen messen denselben Höhenunterschied mit gleichem Gerät, aber verschieden langen Wegen. Gegeben ist $\sigma_{\Delta H} = \sigma_{1\,\text{km}}\cdot\sqrt{L_{[\text{km}]}}$.` },
+    { steps: { title: "Teil a und b", task: "Verfahren wählen und das gewichtete Mittel aller Gruppen berechnen.", steps: [
+      { t: "Verfahren (a)", b: "Mittelbildung bei <b>ungleichgenauen</b> Beobachtungen, denn längere Wege sind ungenauer." },
+      { t: "Gewichte", b: R`Mit $\sigma_0 = \sigma_{1\,\text{km}}$ kürzt sich die unbekannte Standardabweichung: $p_i = \frac{\sigma_{1\,\text{km}}^2}{\sigma_{1\,\text{km}}^2\cdot L_i} = \frac1{L_i}$` },
+      { t: "Konstante abspalten", b: R`$\Delta H_i = 12{,}45\,\text{m}+l_i$, damit rechnest du nur mit Millimetern.` },
+      { t: "Summen aus der Tabelle unten", b: R`$\sum p = 4{,}6549$ und $\sum p\,l = 35{,}784$` },
+      { t: "Mittel (b)", b: R`$\hat L = 12{,}45\,\text{m}+\frac{35{,}784}{4{,}6549}\,\text{mm} = 12{,}45\,\text{m}+7{,}69\,\text{mm} = 12{,}4577\,\text{m}$` }
+    ]}},
+    { table: { head: ["Nr.", "ΔH in m", "L in km", "p = 1/L", "l in mm", "p · l"], rows: [
+      ["1", "12,4578", "1,2", "0,8333", "7,8", "6,500"],
+      ["2", "12,4560", "2,5", "0,4000", "6,0", "2,400"],
+      ["3", "12,4584", "0,4", "2,5000", "8,4", "21,000"],
+      ["4", "12,4553", "3,0", "0,3333", "5,3", "1,767"],
+      ["5", "12,4570", "1,7", "0,5882", "7,0", "4,118"],
+      ["Summe", "", "", "4,6549", "", "35,784"]
+    ]}},
+    { steps: { title: "Weiterrechnen: Standardabweichungen", task: "Der Aufgabentitel nennt auch Standardabweichungen. In der Abschrift wird nur das Mittel verlangt, das hier ist der nächste logische Schritt.", steps: [
+      { t: "Verbesserungen", b: R`$v_i = \hat L-\Delta H_i$: $\ -0{,}11;\ +1{,}69;\ -0{,}71;\ +2{,}39;\ +0{,}69$ mm. Probe $\sum pv = 0$ ✓` },
+      { t: "Gewichtseinheit", b: R`$\sum pv^2 = 4{,}597$, $\ s_0 = \sqrt{\frac{4{,}597}{5-1}} = 1{,}07\,\text{mm}$. Das ist die Standardabweichung für 1 km.` },
+      { t: "Gewichtetes Mittel", b: R`$s_{\hat L} = \frac{1{,}07}{\sqrt{4{,}6549}} = 0{,}50\,\text{mm}$` }
+    ]}},
+    { callout: "trap", title: "Einfach gemittelt", body: "Das einfache Mittel ist 12,4569 m und liegt 0,8 mm daneben. Die kürzeste Strecke (0,4 km) trägt über die Hälfte des Gesamtgewichts." },
+    { h3: "Fehlerlehre, Aufgabe 3: Turmhöhe (24 P.)" },
+    { figure: "<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Punkt A und B auf gleicher Höhe, Zielpunkt T rechts oben, Zenitwinkel zA und zB von der Senkrechten zur Ziellinie\" style=\"width:100%;max-width:360px;height:auto\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" font-family=\"inherit\" font-size=\"15\"><path d=\"M20 190H340\" stroke-dasharray=\"6 5\"/><path d=\"M60 190V70M180 190V70\" stroke-dasharray=\"3 4\"/><path d=\"M60 190L280 50L180 190\"/><path d=\"M60 145A45 45 0 0 1 98 165.8\"/><path d=\"M180 150A40 40 0 0 1 203.2 157.4\"/><path d=\"M280 50H345\" stroke-dasharray=\"6 5\"/><g fill=\"currentColor\"><circle cx=\"60\" cy=\"190\" r=\"3.5\"/><circle cx=\"180\" cy=\"190\" r=\"3.5\"/><circle cx=\"280\" cy=\"50\" r=\"3.5\"/></g><text x=\"60\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"180\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"280\" y=\"38\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">T</text><text x=\"120\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"84\" y=\"138\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">z<tspan dy=\"4\" font-size=\"11\">A</tspan></text><text x=\"200\" y=\"143\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">z<tspan dy=\"4\" font-size=\"11\">B</tspan></text><text x=\"322\" y=\"42\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">H<tspan dy=\"4\" font-size=\"11\">T</tspan></text><text x=\"322\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">H</text></svg>", caption: "Beide Zenitwinkel werden von der Senkrechten aus gemessen. A und B liegen auf der Höhe H." },
+    { steps: { title: "VFG mit vier Messwerten", task: R`$H_T = H+\frac{E}{\tan z_A-\tan z_B}$ mit $E = 30{,}541$ m, $z_A = 71{,}7843$ gon, $z_B = 61{,}5690$ gon, $H = 101{,}234$ m. $\sigma_E = \sigma_H = 1$ cm, $\sigma_z = 3$ mgon. Gesucht: $\sigma_{H_T}$.`, steps: [
+      { t: "Hilfswerte (Rechner auf gon)", b: R`$\tan z_A = 2{,}10655$, $\ \tan z_B = 1{,}45024$, $\ N = \tan z_A-\tan z_B = 0{,}65631$` },
+      { t: "Höhe von T", b: R`$H_T = 101{,}234+\frac{30{,}541}{0{,}65631} = 101{,}234+46{,}534 = 147{,}768\,\text{m}$` },
+      { t: "Ableitung nach H", b: R`$\frac{\partial H_T}{\partial H} = 1$` },
+      { t: "Ableitung nach E", b: R`$\frac{\partial H_T}{\partial E} = \frac1N = 1{,}5237$` },
+      { t: "Ableitung nach dem Winkel in A (Kettenregel)", b: R`$\frac{\partial H_T}{\partial z_A} = -\frac{E}{N^2}\cdot\frac1{\cos^2z_A} = -\frac{70{,}902}{0{,}18391} = -385{,}53\,\text{m}$` },
+      { t: "Ableitung nach dem Winkel in B", b: R`$\frac{\partial H_T}{\partial z_B} = +\frac{E}{N^2}\cdot\frac1{\cos^2z_B} = \frac{70{,}902}{0{,}32225} = +220{,}02\,\text{m}$` },
+      { t: "Winkelfehler ins Bogenmaß", b: R`$\sigma_z = 0{,}003\cdot\frac{\pi}{200} = 4{,}7124\cdot10^{-5}$` },
+      { t: "Varianzfortpflanzung", b: R`$\sigma_{H_T}^2 = \sigma_H^2+\left(\frac{\partial H_T}{\partial E}\right)^2\sigma_E^2+\left(\frac{\partial H_T}{\partial z_A}\right)^2\sigma_z^2+\left(\frac{\partial H_T}{\partial z_B}\right)^2\sigma_z^2$` },
+      { t: "Beiträge in mm", b: R`$10{,}0;\ \ 15{,}2;\ \ 18{,}2;\ \ 10{,}4$` },
+      { t: "Ergebnis", b: R`$\sigma_{H_T} = \sqrt{100{,}0+232{,}2+330{,}1+107{,}5} = \sqrt{769{,}7} = 27{,}7\,\text{mm} \approx 2{,}8\,\text{cm}$` }
+    ]}},
+    { callout: "trap", title: "Drei Stellen, an denen Punkte verloren gehen", body: R`$\sigma_H$ vergessen (dann 25,9 mm). $\sigma_z$ nicht ins Bogenmaß umgerechnet. Das Minus vor $\tan z_B$ übersehen: Die Ableitung nach $z_B$ ist deshalb <b>positiv</b>. Beim Quadrieren fällt das Vorzeichen zwar weg, im Rechenweg wird es aber bewertet.` },
+    { h3: "Analysis/LinAlg, Aufgabe 1: Ebene durch drei Punkte (12 P.)" },
+    { steps: { title: "Von drei Punkten zur Koordinatenform", task: "$A(1;-1;-3)$, $B(5;-4;2)$, $C(4;-2;-1)$", steps: [
+      { t: "Vektoren (a)", b: R`$\vec u = \vec{AB} = \begin{pmatrix}5-1\\-4+1\\2+3\end{pmatrix} = \begin{pmatrix}4\\-3\\5\end{pmatrix}$, $\ \vec v = \vec{AC} = \begin{pmatrix}3\\-1\\2\end{pmatrix}$` },
+      { t: "Parameterform (b)", b: R`$\varepsilon:\ \vec x = \begin{pmatrix}1\\-1\\-3\end{pmatrix}+s\begin{pmatrix}4\\-3\\5\end{pmatrix}+t\begin{pmatrix}3\\-1\\2\end{pmatrix}$ mit $s,t\in\mathbb R$` },
+      { t: "Normalenvektor (c)", b: R`$\vec u\times\vec v = \begin{pmatrix}(-3)\cdot2-5\cdot(-1)\\5\cdot3-4\cdot2\\4\cdot(-1)-(-3)\cdot3\end{pmatrix} = \begin{pmatrix}-1\\7\\5\end{pmatrix}$` },
+      { t: "Rechte Seite mit A", b: R`$-1\cdot1+7\cdot(-1)+5\cdot(-3) = -23$` },
+      { t: "Koordinatenform", b: R`$-x+7y+5z = -23$, oder mit $-1$ multipliziert: $\ x-7y-5z = 23$` },
+      { t: "Probe mit B und C", b: R`B: $5+28-10 = 23$ ✓ $\ $ C: $4+14+5 = 23$ ✓` }
+    ]}},
+    { callout: "merke", title: "Probe kostet 20 Sekunden", body: "Setz immer die beiden Punkte ein, die du für die rechte Seite <b>nicht</b> benutzt hast. Stimmt es, ist auch das Kreuzprodukt richtig." },
+    { h3: "Analysis/LinAlg, Aufgabe 2: Schnittgerade (7 P.)" },
+    { steps: { title: "Zwei Ebenen schneiden", task: R`$\varepsilon_1:\ 4x+3y-2z = 1$ und $\varepsilon_2:\ 5x+4y-3z = 2$`, steps: [
+      { t: "Eine Variable frei wählen", b: R`Zwei Gleichungen, drei Unbekannte: $z = t$. $\ $ I: $4x+3y = 1+2t$, $\ $ II: $5x+4y = 2+3t$` },
+      { t: "y eliminieren: 4·I − 3·II", b: "$16x-15x = 4+8t-6-9t$, also $x = -2-t$" },
+      { t: "y ausrechnen: 4·II − 5·I", b: "$16y-15y = 8+12t-5-10t$, also $y = 3+2t$" },
+      { t: "Parameterform", b: R`$g:\ \vec x = \begin{pmatrix}-2\\3\\0\end{pmatrix}+t\begin{pmatrix}-1\\2\\1\end{pmatrix}$` },
+      { t: "Probe Stützpunkt", b: R`$4\cdot(-2)+3\cdot3 = 1$ ✓ $\ $ $5\cdot(-2)+4\cdot3 = 2$ ✓` },
+      { t: "Probe Richtung", b: R`$-4+6-2 = 0$ ✓ $\ $ $-5+8-3 = 0$ ✓` }
+    ]}},
+    { p: R`<b>Zweiter Weg:</b> Die Richtung ist das Kreuzprodukt der beiden Normalenvektoren, $(4;3;-2)\times(5;4;-3) = (-1;2;1)$. Dann brauchst du nur noch einen Punkt, zum Beispiel mit $z = 0$. Jeder andere Stützpunkt auf der Geraden ist genauso richtig.` },
+    { h3: "Analysis/LinAlg, Aufgabe 3: Lineare Hülle (10 P.)" },
+    { callout: "def", title: "Lineare Hülle", body: R`$[\vec u,\vec v,\vec w]$ ist die Menge aller Vektoren $\alpha\vec u+\beta\vec v+\gamma\vec w$. $\vec b$ gehört dazu, wenn das Gleichungssystem $\alpha\vec u+\beta\vec v+\gamma\vec w = \vec b$ <b>mindestens eine</b> Lösung hat.` },
+    { steps: { title: "Beide Teile mit einem Gauß", task: R`$\vec u = \begin{pmatrix}5\\-1\\2\end{pmatrix}$, $\vec v = \begin{pmatrix}-3\\7\\-6\end{pmatrix}$, $\vec w = \begin{pmatrix}2\\-6\\5\end{pmatrix}$, $\vec b = \begin{pmatrix}1\\-3\\1\end{pmatrix}$`, steps: [
+      { t: "Gleichungen, die mit −α zuerst", b: R`I: $-\alpha+7\beta-6\gamma = -3$, $\ $ II: $5\alpha-3\beta+2\gamma = 1$, $\ $ III: $2\alpha-6\beta+5\gamma = 1$` },
+      { t: "α eliminieren", b: R`II + 5·I: $32\beta-28\gamma = -14$. $\ $ III + 2·I: $8\beta-7\gamma = -5$` },
+      { t: "β eliminieren", b: R`$4\cdot(8\beta-7\gamma) = 32\beta-28\gamma = -20$. Oben steht aber $-14$: $\ 0 = -6$` },
+      { t: "Antwort a", b: "<b>Nein.</b> Das System hat keine Lösung, also gehört b nicht zur linearen Hülle." },
+      { t: "Rechte Seite null setzen (b)", b: "Dann bleibt $0 = 0$ übrig. Eine Variable ist frei, es gibt Lösungen außer $(0;0;0)$." },
+      { t: "Abhängigkeit angeben", b: R`$\gamma = 8$, $\beta = 7$, $\alpha = 1$: $\ \vec u+7\vec v+8\vec w = \vec0$. Probe Zeile 1: $5-21+16 = 0$ ✓` },
+      { t: "Antwort b", b: "<b>Nein</b>, die drei Vektoren sind linear abhängig. Sie liegen in einer Ebene." }
+    ]}},
+    { p: R`<b>Schneller mit der Determinante:</b> $\det(\vec u,\vec v,\vec w) = 0$, also abhängig. Die Hülle ist dann nur eine Ebene mit $\vec n = \vec u\times\vec v = (-8;24;32)$, gekürzt $(-1;3;4)$. Wegen $\vec n\cdot\vec b = -1-9+4 = -6\ne0$ liegt $\vec b$ nicht darin.` },
+    { callout: "merke", title: "Reihenfolge, die Zeit spart", body: R`Erst die Determinante. Ist sie <b>ungleich 0</b>, sind die Vektoren unabhängig und <b>jeder</b> Vektor des Raums gehört zur Hülle. Nur bei 0 musst du $\vec b$ extra prüfen.` },
+    { callout: "info", title: "Lesehinweis zur Abschrift", body: R`Die mittlere Zahl von $\vec b$ ist auf dem Foto nicht ganz eindeutig (−3 oder −2). Die Antwort ist in beiden Fällen dieselbe: Mit −2 ergibt $\vec n\cdot\vec b = -3\ne0$.` },
+    { h3: "Analysis/LinAlg, Aufgabe 4: Determinante (4 P.)" },
+    { steps: { title: "Regel von Sarrus", task: R`$A = \begin{bmatrix}1&-2&1\\-5&1&-2\\2&-7&5\end{bmatrix}$`, steps: [
+      { t: "Drei Diagonalen nach rechts unten", b: R`$1\cdot1\cdot5 = 5$, $\ (-2)\cdot(-2)\cdot2 = 8$, $\ 1\cdot(-5)\cdot(-7) = 35$. Summe $48$` },
+      { t: "Drei Diagonalen nach links unten", b: R`$1\cdot1\cdot2 = 2$, $\ 1\cdot(-2)\cdot(-7) = 14$, $\ (-2)\cdot(-5)\cdot5 = 50$. Summe $66$` },
+      { t: "Ergebnis", b: R`$\det A = 48-66 = -18$` }
+    ]}},
+    { h3: "Analysis/LinAlg, Aufgabe 5: Drei Integrale (15 P.)" },
+    { steps: { title: "5a: Potenzregel (5 P.)", task: R`$\int_0^1\left(3\sqrt[4]{x}-2x^5\right)dx$`, steps: [
+      { t: "Wurzel als Potenz", b: R`$\sqrt[4]x = x^{1/4}$` },
+      { t: "Stammfunktion", b: R`$3\cdot\frac{x^{5/4}}{5/4}-2\cdot\frac{x^6}6 = \frac{12}5x^{5/4}-\frac13x^6$` },
+      { t: "Grenzen", b: R`$\left(\frac{12}5-\frac13\right)-0 = \frac{36-5}{15} = \frac{31}{15}\approx2{,}067$` }
+    ]}},
+    { p: R`In der Abschrift reicht der Wurzelstrich optisch bis über $2x^5$. Gemeint sein kann nur $\sqrt[4]x$, denn $x-2x^5$ wäre bei $x = 1$ negativ und die Wurzel nicht definiert.` },
+    { steps: { title: "5b: Substitution (6 P.)", task: R`$\int x^2\sqrt{1+x^3}\,dx$`, steps: [
+      { t: "Innere Funktion", b: R`$t = 1+x^3$, $\ \frac{dt}{dx} = 3x^2$, also $x^2\,dx = \frac13dt$` },
+      { t: "Einsetzen", b: R`$\frac13\int\sqrt t\,dt = \frac13\cdot\frac23\,t^{3/2}+C$` },
+      { t: "Zurück", b: R`$\frac29\left(1+x^3\right)^{3/2}+C$` },
+      { t: "Probe durch Ableiten", b: R`$\frac29\cdot\frac32\sqrt{1+x^3}\cdot3x^2 = x^2\sqrt{1+x^3}$ ✓` }
+    ]}},
+    { steps: { title: "5c: Partielle Integration (4 P.)", task: R`$\int x\ln x\,dx$`, steps: [
+      { t: "Wahl", b: R`$v = \ln x$ wird abgeleitet: $v' = \frac1x$. $\ u' = x$ wird integriert: $u = \frac{x^2}2$` },
+      { t: "Formel", b: R`$\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx = \frac{x^2}2\ln x-\frac12\int x\,dx$` },
+      { t: "Ergebnis", b: R`$\frac{x^2}2\ln x-\frac{x^2}4+C$` }
+    ]}},
+    { callout: "trap", title: "Die Konstante", body: "Bei 5b und 5c stehen keine Grenzen. Das <b>+ C</b> gehört zum Ergebnis." },
+    { h3: "Analysis/LinAlg, Aufgabe 6: Vier Reihen (12 P.)" },
+    { table: { head: ["Reihe", "Begründung", "Antwort"], rows: [
+      [R`$\sum_{n=0}^\infty\left(\frac47\sqrt3\right)^n$`, R`Geometrisch mit $q = \frac47\sqrt3 = 0{,}9897\lt1$. Ohne Rechner: $q^2 = \frac{48}{49}\lt1$`, "<b>konvergent</b>"],
+      [R`$\sum_{n=1}^\infty\frac{n-1}{2n}$`, R`$a_n\to\frac12\ne0$, das notwendige Kriterium ist verletzt.`, "<b>divergent</b>"],
+      [R`$\sum_{n=1}^\infty\frac{n+1}{n^2}$`, R`$\frac{n+1}{n^2}>\frac n{n^2} = \frac1n$. Die harmonische Reihe ist eine divergente Minorante.`, "<b>divergent</b>"],
+      [R`$\sum_{n=1}^\infty(-1)^n\frac{n+1}{n^2}$`, R`Leibniz: alternierend, $\frac{n+1}{n^2}$ fällt monoton gegen 0.`, "<b>konvergent</b>"]
+    ]}},
+    { steps: { title: "6d sauber begründen", task: R`$\sum(-1)^n\,\frac{n+1}{n^2}$: Leibniz verlangt drei Dinge.`, steps: [
+      { t: "Vorzeichen wechselt", b: "Das macht der Faktor $(-1)^n$." },
+      { t: "Nullfolge", b: R`$\frac{n+1}{n^2} = \frac1n+\frac1{n^2}\to0$` },
+      { t: "Monoton fallend", b: R`$\frac1n$ und $\frac1{n^2}$ fallen beide, also auch ihre Summe.` },
+      { t: "Schluss", b: "Konvergent nach Leibniz. Nach 6c aber <b>nicht absolut</b> konvergent." }
+    ]}},
+    { callout: "merke", title: "Welches Kriterium zuerst?", body: R`1. Gehen die Glieder gegen 0? Wenn nein: divergent, fertig. $\ $ 2. Steht $(\dots)^n$ da: geometrisch oder Wurzel. $\ $ 3. $(-1)^n$: Leibniz. $\ $ 4. Bruch aus Polynomen: Differenz der Grade. Bei 1 divergent (Vergleich mit $\frac1n$), ab 2 konvergent (Vergleich mit $\frac1{n^2}$).` },
+    { h3: "Dieselbe Klausur mit anderen Zahlen" },
+    { p: "Eigene Aufgaben nach demselben Muster. Rechne auf Papier und gib nur das Ergebnis ein." },
+    { quiz: [
+      { type: "gap", q: R`$\begin{bmatrix}2&1&c\\3&2&4\\1&1&5\end{bmatrix}$: Für welches $c$ gibt es keine Inverse?`, answer: -1, explain: R`$\det = 2\cdot6-1\cdot11+c\cdot1 = 1+c = 0$` },
+      { type: "gap", q: "Zwei Nivellements: 8,214 m über 1,0 km und 8,220 m über 0,5 km. Gewichtetes Mittel?", answer: 8.218, unit: "m", explain: R`$p = 1$ und $2$: $\ 8{,}214+\frac{2\cdot6}{3}\,\text{mm} = 8{,}218\,\text{m}$`, tol: 0.0004 },
+      { type: "mc", q: R`$H_T = H+\frac{E}{\tan z_A-\tan z_B}$. Welches Vorzeichen hat die Ableitung nach $z_B$?`, options: ["plus", "minus", "sie ist null", "das hängt von E ab"], answer: 0, explain: R`Der Nenner bekommt ein Minus aus der äußeren und eins vor $\tan z_B$. Zusammen plus.` },
+      { type: "gap", q: "Ebene durch $A(2;1;0)$, $B(4;2;-1)$, $C(3;4;2)$ in der Form $x-y+z = d$. Wie groß ist $d$?", answer: 1, explain: R`$(2;1;-1)\times(1;3;2) = (5;-5;5)$, gekürzt $(1;-1;1)$. A einsetzen: $2-1+0 = 1$` },
+      { type: "mc", q: "Richtung der Schnittgeraden von $2x+y-z = 3$ und $x+y+z = 4$?", options: ["(2; −3; 1)", "(3; 2; 0)", "(2; 1; −1)", "(1; 1; 1)"], answer: 0, explain: R`$(2;1;-1)\times(1;1;1) = (2;-3;1)$. Ein Stützpunkt ist $(-1;5;0)$.` },
+      { type: "mc", q: R`$\vec u = (1;3;2)$, $\vec v = (2;1;5)$, $\vec w = (4;7;9)$. Was gilt?`, options: [R`abhängig, denn $\vec w = 2\vec u+\vec v$`, "unabhängig", "sie bilden eine Basis", R`$\det\ne0$`], answer: 0, explain: R`$2\cdot(1;3;2)+(2;1;5) = (4;7;9)$` },
+      { type: "mc", q: R`Drei Vektoren im Raum haben $\det\ne0$. Gehört $\vec b = (7;1;-4)$ zu ihrer linearen Hülle?`, options: ["ja, jeder Vektor gehört dazu", "nein", R`nur wenn $\vec b = \vec0$ ist`, "das kann man nicht sagen"], answer: 0, explain: "Drei unabhängige Vektoren spannen den ganzen Raum auf." },
+      { type: "gap", q: R`$\det\begin{bmatrix}2&1&3\\1&-1&0\\4&2&1\end{bmatrix}$ = ?`, answer: 15, explain: "$(-2+0+6)-(-12+0+1) = 4+11 = 15$" },
+      { type: "gap", q: R`$\int_0^1\left(6\sqrt x-4x^3\right)dx$ = ?`, answer: 3, explain: R`$\left[4x^{3/2}-x^4\right]_0^1 = 4-1$` },
+      { type: "mc", q: R`$\int x\sqrt{4+x^2}\,dx$ = ?`, options: [R`$\frac13(4+x^2)^{3/2}+C$`, R`$\frac23(4+x^2)^{3/2}+C$`, R`$\frac12x^2\sqrt{4+x^2}+C$`, R`$\frac29(4+x^2)^{3/2}+C$`], answer: 0, explain: R`$t = 4+x^2$, $x\,dx = \frac12dt$, also $\frac12\cdot\frac23t^{3/2}$` },
+      { type: "mc", q: R`$\int x^2\ln x\,dx$ = ?`, options: [R`$\frac{x^3}3\ln x-\frac{x^3}9+C$`, R`$\frac{x^3}3\ln x-\frac{x^3}3+C$`, R`$2x\ln x+x+C$`, R`$\frac{x^3}3\cdot\frac1x+C$`], answer: 0, explain: R`$\frac{x^3}3\ln x-\int\frac{x^2}3dx$` },
+      { type: "mc", q: R`$\sum_{n=1}^\infty\frac{n+2}{n^3}$ ist …`, options: [R`konvergent, Vergleich mit $\frac3{n^2}$`, R`divergent, Vergleich mit $\frac1n$`, "divergent, keine Nullfolge", "nur nach Leibniz konvergent"], answer: 0, explain: R`$n+2\le3n$, also $\frac{n+2}{n^3}\le\frac3{n^2}$` },
+      { type: "mc", q: R`$\sum_{n=1}^\infty\frac{3n}{n+4}$ ist …`, options: ["divergent, die Glieder gehen gegen 3", "konvergent gegen 3", "konvergent nach Leibniz", "geometrisch"], answer: 0, explain: "Das notwendige Kriterium ist verletzt." },
+      { type: "mc", q: R`$\sum_{n=0}^\infty\left(\frac35\sqrt3\right)^n$ ist …`, options: ["divergent", "konvergent", "konvergent, aber nicht absolut", "eine alternierende Reihe"], answer: 0, explain: R`$q^2 = \frac{27}{25}>1$, also $q>1$` }
+    ]}
+  ]
+});
+
 CONTENT.ma2.cheatsheet = {
-  lead: "Mathematik II auf zwei Seiten. Rechner auf gon für Fehlerlehre (1 bis 8), auf RAD für Integrale (9 bis 11). Im Teil Fehlerlehre war bisher das Skript als Hilfsmittel erlaubt.",
+  lead: "Mathematik II auf zwei Seiten. Rechner auf gon für Fehlerlehre (1 bis 8), auf RAD für Integrale (9 bis 11). Zuletzt erlaubt: Fehlerlehre mit Skript, Übungen und selbst geschriebener Zusammenfassung, Analysis mit Skript, Übungen und Formelsammlung.",
   sections: [
     { title: "1 · Begriffe zum Ankreuzen", blocks: [
       { list: [R`Bias $\delta = \mu-\tilde L$, Messabweichung $\varepsilon = L-\mu$, Verbesserung $v = \hat L-L$`, "grob: Irrtum. Systematisch: immer gleich. Zufällig: wechselt", "Wiederholen hilft <b>nur</b> gegen zufällige Fehler", R`$\sigma^2 = E(\varepsilon^2)$, $\text{MSE} = \sigma^2+\delta^2$`, R`$\pm1\sigma$: 68,3 %, $\pm2\sigma$: 95,5 %, $\pm3\sigma$: 99,7 %`, "unabhängig ⇒ Diagonalmatrix, <b>nicht</b> Einheitsmatrix"] }
@@ -1145,7 +1323,8 @@ CONTENT.ma2.cheatsheet = {
     ]},
     { title: "3 · Gewichtetes Mittel", blocks: [
       { math: R`p_i = \tfrac{\sigma_0^2}{\sigma_i^2} \quad \hat L = \tfrac{\sum pL}{\sum p} \quad s_0 = \sqrt{\tfrac{\sum pv^2}{n-1}}` },
-      { math: R`s_{\hat L} = \tfrac{s_0}{\sqrt{\sum p}} \quad s_{L_i} = \tfrac{s_0}{\sqrt{p_i}} \quad \sum pv = 0` }
+      { math: R`s_{\hat L} = \tfrac{s_0}{\sqrt{\sum p}} \quad s_{L_i} = \tfrac{s_0}{\sqrt{p_i}} \quad \sum pv = 0` },
+      { list: [R`Nivellement mit $\sigma = \sigma_{1\,\text{km}}\sqrt L$: $\ p = \frac1L$ (L in km)`] }
     ]},
     { title: "4 · Matrizen", blocks: [
       { math: R`\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \tfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}` },
@@ -1196,11 +1375,11 @@ CONTENT.ma2.cheatsheet = {
     { title: "11 · Uneigentliche Integrale", blocks: [
       { list: [R`Kritische Grenze durch b ersetzen, integrieren, $\lim$ bilden`, R`$\int_1^\infty x^{-\alpha}dx$: konvergent für $\alpha>1$`, R`$\int_0^1x^{-\alpha}dx$: konvergent für $\alpha\lt1$. $\frac1x$: beide divergent`, R`$a\ln a\to0$ für $a\to0$, $\ b\,e^{-b}\to0$, $\ \arctan b\to\frac\pi2$`, "Pol im Intervall: aufteilen"] }
     ]},
-    { title: "12 · Reihen (Ergänzung)", blocks: [
-      { list: [R`$\sum q^n = \frac1{1-q}$ für $|q|\lt1$. $\sum\frac1{n^\alpha}$: konvergent für $\alpha>1$`, R`$a_n\not\to0$: divergent. Quotient/Wurzel: $q\lt1$ konvergent, $q = 1$ offen`, "Leibniz: alternierend, $|a_n|$ monoton gegen 0", R`Radius $r = \lim\left|\frac{a_n}{a_{n+1}}\right|$, Randpunkte einzeln prüfen`] }
+    { title: "12 · Reihen", blocks: [
+      { list: [R`$\sum q^n = \frac1{1-q}$ für $|q|\lt1$. $\sum\frac1{n^\alpha}$: konvergent für $\alpha>1$`, R`$a_n\not\to0$: divergent. Quotient/Wurzel: $q\lt1$ konvergent, $q = 1$ offen`, "Leibniz: alternierend, $|a_n|$ monoton gegen 0", "Polynombruch, Gradunterschied: 0 oder 1 divergent, ab 2 konvergent", R`Radius $r = \lim\left|\frac{a_n}{a_{n+1}}\right|$, Randpunkte einzeln prüfen`] }
     ]},
-    { title: "13 · Lineare Algebra (Ergänzung)", blocks: [
-      { list: [R`Abstand Punkt–Gerade/Ebene: $\frac{|\vec n\cdot\vec p-d|}{|\vec n|}$, Lotfußpunkt $\vec p-\frac{\vec n\cdot\vec p-d}{|\vec n|^2}\vec n$`, R`Gerade/Ebene: $\sin\varphi = \frac{|\vec n\cdot\vec r|}{|\vec n||\vec r|}$`, R`$\det A\ne0$: invertierbar, unabhängig, eindeutig lösbar`, "Gauß: $0 = 0$ unendlich viele, $0 = d$ keine Lösung", R`Eigenwerte 2×2: $\lambda^2-\text{Spur}\,\lambda+\det = 0$`] }
+    { title: "13 · Lineare Algebra", blocks: [
+      { list: [R`Ebene ABC: $\vec n = \vec{AB}\times\vec{AC}$, $d = \vec n\cdot\vec a$, Probe mit B und C`, R`Schnittgerade: $\vec r = \vec n_1\times\vec n_2$, Punkt mit $z = 0$`, R`$\vec b$ in der Hülle: $\alpha\vec u+\beta\vec v+\gamma\vec w = \vec b$ lösbar. $\det\ne0$: immer ja`, R`Abstand Punkt–Gerade/Ebene: $\frac{|\vec n\cdot\vec p-d|}{|\vec n|}$, Lotfußpunkt $\vec p-\frac{\vec n\cdot\vec p-d}{|\vec n|^2}\vec n$`, R`Gerade/Ebene: $\sin\varphi = \frac{|\vec n\cdot\vec r|}{|\vec n||\vec r|}$`, R`$\det A\ne0$: invertierbar, unabhängig, eindeutig lösbar`, "Gauß: $0 = 0$ unendlich viele, $0 = d$ keine Lösung", R`Eigenwerte 2×2: $\lambda^2-\text{Spur}\,\lambda+\det = 0$`] }
     ]},
     { title: "14 · Musterrechnung: Fehlerellipse (2022)", blocks: [
       { p: R`$q_{xx} = 101{,}3672$, $q_{yy} = 22{,}2405$, $q_{xy} = -13{,}5540$, $\sigma_0 = 2$ mm` },
@@ -1249,10 +1428,13 @@ CONTENT.ma2.cheatsheet = {
     { title: "19 · Musterrechnung: Aufgabe 2 (2023, 2024)", blocks: [
       { list: [R`Doppelnivellement: $\sum\frac{d^2}L = 8{,}089$, $n = 6$: $s_0 = \sqrt{\frac{8{,}089}{12}} = 0{,}82$, doppelt $0{,}58$ mm`, R`Fünf Strecken: $\sum v^2 = 1269{,}2$: $s = \sqrt{\frac{1269{,}2}4} = 17{,}8$, Mittel $\frac{17{,}8}{\sqrt5} = 8{,}0$ mm`, R`Sätze: $n = \frac{2\cdot0{,}7^2}{0{,}5^2} = 3{,}92$, also 4`] }
     ]},
-    { title: "20 · Sätze, die Punkte bringen", blocks: [
+    { title: "20 · Musterrechnung: letzte Klausur", blocks: [
+      { list: [R`Turmhöhe: $H_T = H+\frac EN$, $N = \tan z_A-\tan z_B$. Ableitungen: $1$, $\frac1N$, $-\frac E{N^2\cos^2z_A}$, $+\frac E{N^2\cos^2z_B}$. Ergebnis $27{,}7$ mm`, R`Singulär: $\det B = 12+2b_{13} = 0$, $b_{13} = -6$`, "Ebene: $x-7y-5z = 23$. Gerade: $(-2;3;0)+t(-1;2;1)$", R`$\int x^2\sqrt{1+x^3}\,dx = \frac29(1+x^3)^{3/2}+C$`, R`$\sum\frac{n+1}{n^2}$ divergent, mit $(-1)^n$ konvergent (Leibniz)`] }
+    ]},
+    { title: "21 · Sätze, die Punkte bringen", blocks: [
       { list: ["„Der rechte Winkel ist fehlerbehaftet, deshalb der Kosinussatz.“", "„Matrix mal Inverse muss die Einheitsmatrix ergeben.“", "„Die Beobachtungen sind unabhängig, die Kovarianzen sind null.“", "„Z negativ, N positiv: vierter Quadrant.“", "„Der Grenzwert existiert, das Integral konvergiert.“", "„Der Zähler ist die Ableitung des Nenners.“"] }
     ]},
-    { title: "21 · Letzte Kontrolle", blocks: [
+    { title: "22 · Letzte Kontrolle", blocks: [
       { list: ["Rechner: gon für Fehlerlehre, RAD für Integrale", "σ oder σ²? In Σ und Q stehen Varianzen", "Einzelmessung oder Mittel? Einfach oder doppelt?", "Einheiten vor dem Quadrieren angleichen", "Ergebnis plausibel: σ nicht kleiner als der größte Beitrag", "Antwortsatz mit geforderter Stellenzahl"] }
     ]}
   ]
