@@ -2,9 +2,19 @@
    Eigene Dateien: network-first (Updates von studyData.js kommen sofort an, offline gibt's den Cache).
    CDN (KaTeX, highlight.js, Fonts): cache-first.
    Bei größeren Änderungen VERSION hochzählen. */
-const VERSION = "geo-v16";
+const VERSION = "geo-v17";
 const SHELL = ["./", "index.html", "subjects.js", "studyData.js", "manifest.webmanifest",
-  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
+  "pdf/mathe1-trigonometrie-letzte-klausur.pdf",
+  "pdf/mathe1-trigonometrie-2019.pdf",
+  "pdf/mathe1-analysis-letzte-klausur.pdf",
+  "pdf/mathe2-fehlerlehre-letzte-klausur.pdf",
+  "pdf/mathe2-analysis-lineare-algebra-letzte-klausur.pdf",
+  "pdf/mathe2-fehlerlehre-2024.pdf",
+  "pdf/mathe2-fehlerlehre-2023.pdf",
+  "pdf/mathe2-fehlerlehre-2022.pdf",
+  "pdf/oop-klausur-2026.pdf",
+  "pdf/oop-klausur-2024.pdf"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

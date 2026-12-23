@@ -94,6 +94,11 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .doc p b,.doc li b,.doc td b{color:var(--txt);font-weight:600}
 .doc ul,.doc ol{padding-left:22px;color:var(--txt2);margin:10px 0}
 .doc li{margin:5px 0}
+.pdfs{border:1px solid var(--line2);border-radius:var(--r);padding:12px 16px 6px;margin:18px 0 28px}
+.pdfs b{display:block;font-size:14px;margin-bottom:4px}
+.pdfs a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;border-top:1px solid var(--line2);color:var(--txt);font-size:14px;line-height:1.35}
+.pdfs a:hover{text-decoration:none;color:var(--acc)} .pdfs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pdfs .dl{color:var(--acc);font-size:13px;flex:none}
 .chnum{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);letter-spacing:.04em;margin-bottom:4px}
 .math{overflow-x:auto;overflow-y:hidden;margin:14px 0;padding:4px 0}
 .math .katex-display{margin:6px 0}
@@ -449,9 +454,13 @@ async function subject(id, view, anchor){
   if(el) setTimeout(()=>el.scrollIntoView(),60); else scrollTo(0,0);
   spy();
 }
+function pdfBox(s){
+  if(!s.pdfs) return "";
+  return `<nav class="pdfs no-print" aria-label="Klausuren mit Lösung als PDF"><b>Klausuren mit Lösung (PDF)</b>${s.pdfs.map(p=>`<a href="${p.f}" download="${p.f.split("/").pop()}"><span>${esc(p.t)}</span><span class="dl">Herunterladen</span></a>`).join("")}</nav>`;
+}
 function renderSkript(s,c){
   const slug = slugger(); let toc = [];
-  let h = `<h1>${c.title||s.title}</h1><p class="lead">${c.lead||""}</p>`;
+  let h = `<h1>${c.title||s.title}</h1><p class="lead">${c.lead||""}</p>${pdfBox(s)}`;
   if(c.legacy) h += `<div class="legacy-note">Dieses Fach ist noch nicht auf das neue Skript-Format umgestellt. Unten stehen die bisherigen Inhalte als Kapitel.</div>`;
   c.chapters.forEach((ch,i)=>{
     const cid = "k-"+ch.id; const sub = [];
@@ -479,7 +488,7 @@ function renderCheatsheet(s,c){
   $("#toc").innerHTML = "";
   if(!c.cheatsheet){ $("#doc").innerHTML = `<h1>${s.title} · Cheatsheet</h1><p class="lead">Das Klausur-Cheatsheet entsteht zusammen mit dem vollständigen Skript.</p>`; return; }
   const cs = c.cheatsheet, slug = slugger();
-  $("#doc").innerHTML = `<div class="cs-head"><div><h1>${s.title} · Klausur-Cheatsheet</h1><p class="lead">${cs.lead||""}</p></div><button class="btn no-print" onclick="print()">Drucken / PDF</button></div>
+  $("#doc").innerHTML = `<div class="cs-head"><div><h1>${s.title} · Klausur-Cheatsheet</h1><p class="lead">${cs.lead||""}</p></div><button class="btn no-print" onclick="print()">Drucken / PDF</button></div>${pdfBox(s)}
     <div class="cs">${cs.sections.map(sec=>`<div class="sec"><h3>${sec.title}</h3>${blocks(sec.blocks,{slug})}</div>`).join("")}</div>`;
 }
 function spy(){
